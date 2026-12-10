@@ -50,7 +50,7 @@ button:focus-visible{outline:4px solid #0a5cff;outline-offset:2px}
 .st:disabled{background:#e9d27a;color:#6d5a1c;cursor:default;box-shadow:none}.st:disabled b{color:#6d5a1c}
 .stars{color:#cfc6cc;font-size:17px;white-space:nowrap}.stars u{text-decoration:none;color:#ff9d00}
 .st .stars{font-size:18px}
-.art{width:100%;height:auto;border-radius:20px;border:4px solid var(--k);box-shadow:5px 5px 0 var(--k);margin:12px 0 16px;display:block;flex:none}
+.art{width:100%;height:auto;border-radius:20px;border:4px solid var(--k);box-shadow:5px 5px 0 var(--k);margin:12px 0 16px;display:block;flex:none;max-height:29vh;object-fit:cover}
 #rS{font-size:74px;line-height:1;text-align:center;margin:10px 0 6px;-webkit-text-stroke:3px var(--k)}
 #rS.stars{color:#fff}#rS.stars u{color:#ffb300}
 #res.lose{background:repeating-conic-gradient(from 0deg at 50% 20%,#c9b6ff 0 10deg,#b79dff 10deg 20deg)}
@@ -136,6 +136,7 @@ const LIFE={
  veg:{i:"🥗",t:"채소 방귀 뿌웅~!!",d:"채소를 먹으면 방귀가 뿌웅! LDL이 도망가고 말랑한 찐득이도 쪼그라들어",c:"#c8ff5a",s:8},
  shoe:{i:"👟",t:"달려라 청소왕 HDL!",d:"운동화를 주우면 초록 청소차 HDL이 LDL을 싹 쓸어 가",c:"#8dffc8",s:7},
  gym:{i:"🏋️",t:"으랏차차! 문짝 활짝!",d:"영차영차 운동! 뻑뻑한 문이 한동안 활짝 열려",c:"#8fe9ff",s:9},
+ zz:{i:"😴",t:"꿀잠! 체력 +1",d:"푹 자면 깨진 하트가 하나 살아나",c:"#ffb3d9",s:0},
  fry:{i:"🍗",t:"치킨이닷! +10",d:"치킨이랑 콜라! 바로 10점! 그런데 잠시 뒤에 느끼단이 우르르 몰려와",c:"#ffd24a",s:7}};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const SAY={hungry:["배고파~!","밥 줘!!","꼬르륵…","여기여기!","현기증 나…"],stiff:["문이 안 열려!","끼이익…","열쇠 꽂았는데!","으으윽…"],yum:["냠냠!","꿀맛!!","꺼억~","최고야!"],sad:["힝…","가지 마~","내 밥!!"],
@@ -143,31 +144,31 @@ const SAY={hungry:["배고파~!","밥 줘!!","꼬르륵…","여기여기!","현
 
 /* ---------- 9단계 ---------- */
 const ST=[
- {n:"첫 배달이다!",k:"혈관은 배송길",v:205,len:25,goal:60,ldl:0,soft:0,hard:0,res:0,hp:.05,it:[],nw:[],
+ {n:"첫 배달이다!",k:"혈관은 배송길",v:215,len:25,goal:80,ldl:0,soft:0,hard:0,res:0,hp:0.05,it:[],nw:[],
   d:"하얀 포도당을 줍줍! 배고픈 세포 옆을 슝 지나가면 배달 끝! 안 끊기고 배달하면 점수가 뻥튀기!",
   l:"혈관은 온몸에 밥과 산소를 나르는 <b>배송길</b>이야. 지금도 네 몸속에서 열심히 배달 중!"},
- {n:"느끼단 등장",k:"LDL 콜레스테롤",v:215,len:26,goal:55,ldl:.4,soft:0,hard:0,res:0,hp:.05,it:["veg"],nw:["veg"],
-  d:"기름 줄줄 LDL한테 부딪히면 포도당을 흘려. 요리조리 피해!",
+ {n:"느끼단 등장",k:"LDL 콜레스테롤",v:238,len:26,goal:75,ldl:0.55,soft:0,hard:0,res:0,hp:0.05,it:["veg"],nw:["veg"],
+  d:"기름 줄줄 LDL한테 부딪히면 하트가 깨져! 하트가 다 깨지면 게임 오버!",
   l:"느끼단 이름은 <b>LDL</b>! 몸에 필요한 재료지만 너무 많으면 혈관 벽에 찐득하게 붙어. 채소, 콩, 잡곡밥이 LDL을 줄여 줘. 방귀는 장 속 세균이 섬유질을 냠냠하고 만든 가스야!"},
- {n:"청소왕 HDL",k:"HDL 콜레스테롤",v:225,len:27,goal:65,ldl:.75,soft:0,hard:0,res:0,hp:.1,it:["shoe","shoe","veg"],nw:["shoe"],
+ {n:"청소왕 HDL",k:"HDL 콜레스테롤",v:252,len:27,goal:95,ldl:0.85,soft:0,hard:0,res:0,hp:0.1,it:["shoe", "zz", "shoe", "veg"],nw:["shoe", "zz"],
   d:"느끼단이 더 많아졌다! 운동화를 주워서 청소차를 불러!",
   l:"청소왕 이름은 <b>HDL</b>! 남은 콜레스테롤을 간으로 싣고 가. 신나게 걷고 뛰면 HDL한테 도움이 돼."},
- {n:"벽에 낀 찐득이",k:"죽종",v:230,len:28,goal:60,ldl:.5,soft:.5,hard:0,res:.1,hp:.15,it:["veg","shoe","fry"],nw:["fry"],
-  d:"아빠 몸속으로 출동! 벽에 찐득이가 껴서 길이 좁아. 아직 말랑하니까 채소 방귀로 줄여 버려!",
+ {n:"벽에 낀 찐득이",k:"죽종",v:254,len:28,goal:85,ldl:0.55,soft:0.6,hard:0,res:0.1,hp:0.15,it:["veg", "shoe", "fry", "zz"],nw:["fry"],
+  d:"아빠 몸속으로 출동! 하트가 4개로 늘었어. 벽에 찐득이가 껴서 길이 좁아. 아직 말랑하니까 채소 방귀로 줄여 버려!",
   l:"혈관 벽에 LDL이 쌓여서 생긴 찐득이, 진짜 이름은 <b>죽종</b>이야. 말랑할 때 관리하면 줄일 기회가 있어. 오늘 아빠한테 채소 반찬 하나 더!"},
- {n:"뻑뻑한 문짝",k:"인슐린 저항성",v:236,len:29,goal:50,ldl:.45,soft:.25,hard:0,res:.8,hp:.15,it:["gym","gym","veg","shoe","fry"],nw:["gym"],
+ {n:"뻑뻑한 문짝",k:"인슐린 저항성",v:258,len:29,goal:75,ldl:0.5,soft:0.4,hard:0,res:0.85,hp:0.15,it:["gym", "gym", "veg", "shoe", "fry", "zz"],nw:["gym"],
   d:"열쇠를 꽂아도 문이 끼이익… 문에 착 붙어서 지나가거나 운동을 먼저 주워!",
   l:"인슐린이라는 열쇠가 있는데도 문이 잘 안 열리는 걸 <b>인슐린 저항성</b>이라고 해. 단 음료는 줄이고 몸을 움직이면 문이 부드러워져."},
- {n:"쿵쾅쿵쾅 급류",k:"고혈압",v:242,len:30,goal:60,ldl:.45,soft:.35,hard:0,res:.3,hp:.95,it:["shoe","shoe","veg","gym","fry"],nw:[],
+ {n:"쿵쾅쿵쾅 급류",k:"고혈압",v:262,len:30,goal:85,ldl:0.5,soft:0.45,hard:0,res:0.35,hp:0.95,it:["shoe", "shoe", "veg", "gym", "fry", "zz"],nw:[],
   d:"심장이 쿵! 할 때마다 물살이 콸콸! 운동화를 주우면 잠잠해져.",
   l:"물살이 너무 센 게 <b>고혈압</b>이야. 거의 티가 안 나서 재 봐야 알아. 짠 국물은 조금만, 산책은 같이! 아빠한테 물어봐. “혈압 재 봤어?”"},
- {n:"찐득이가 돌로",k:"동맥경화",v:252,len:31,goal:55,ldl:.5,soft:.2,hard:.55,res:.4,hp:.45,it:["veg","shoe","gym","fry"],nw:[],
-  d:"할머니 몸속으로 출동! 찐득이가 돌이 됐어. 방귀로도 안 없어지니까 무조건 피해!",
+ {n:"찐득이가 돌로",k:"동맥경화",v:266,len:31,goal:80,ldl:0.45,soft:0.2,hard:0.6,res:0.45,hp:0.5,it:["veg", "shoe", "gym", "fry", "zz"],nw:[],
+  d:"할머니 몸속으로 출동! 하트는 5개! 찐득이가 돌이 됐어. 방귀로도 안 없어지니까 무조건 피해!",
   l:"찐득이에 칼슘이 붙어 딱딱해지고 길이 좁아진 게 <b>동맥경화</b>야. 그래서 말랑할 때 미리 관리하는 게 최고! 담배 연기도 혈관 벽을 다치게 해."},
- {n:"우당탕 대소동",k:"대사증후군",v:260,len:33,goal:50,ldl:.8,soft:.35,hard:.35,res:.7,hp:.7,it:["veg","shoe","gym","fry"],nw:[],
+ {n:"우당탕 대소동",k:"대사증후군",v:272,len:33,goal:75,ldl:0.62,soft:0.35,hard:0.45,res:0.75,hp:0.75,it:["veg", "shoe", "gym", "fry", "zz"],nw:[],
   d:"느끼단, 찐득이, 뻑뻑한 문, 급류가 한꺼번에 와르르! 뭐부터 주울래?",
   l:"허리둘레, 중성지방, HDL, 혈압, 혈당. 다섯 개 중에 세 개 이상 걸리면 <b>대사증후군</b>이야. 서로 친구라서 같이 나빠지고, 같이 좋아져!"},
- {n:"할머니를 구해라",k:"바로 119",v:262,len:36,goal:60,ldl:.75,soft:.3,hard:.45,res:.7,hp:.7,it:["veg","shoe","gym","fry"],nw:[],ev:13,
+ {n:"할머니를 구해라",k:"바로 119",v:276,len:36,goal:90,ldl:0.58,soft:0.3,hard:0.5,res:0.75,hp:0.75,it:["veg", "shoe", "gym", "fry", "zz"],nw:[],ev:13,
   d:"달리다 보면 할머니가 위험 신호를 보내. 뭘 해야 할지 바로 골라!",
   l:"얼굴 한쪽이 처질 때, 한쪽 팔다리에 힘이 없을 때, 말이 어눌할 때, 가슴이 꽉 눌리듯 아플 때! 바로 어른을 부르고 <b>119</b>! 괜찮아진 것 같아도 119!"}];
 const TIER=["초급","중급","고급"],WHO=["내 몸속","아빠 몸속","할머니 몸속"];
@@ -179,11 +180,12 @@ const save=()=>{try{localStorage.setItem("body-delivery",JSON.stringify(P))}catc
 let G=null,mode="title",cur=0;const PYR=.64,HALF=122;
 const cx=y=>200+30*Math.sin(y/430)+20*Math.sin(y/233+1);
 function bump(side,y){let m=0;for(const p of G.pl)if(p.s===side){const d=(y-p.y)/p.l;if(d>-2.4&&d<2.4)m=Math.max(m,p.z*Math.exp(-d*d))}return m}
+function bonk(side){const p=G.pl.filter(p=>p.s===side&&Math.abs(p.y-G.d)<p.l*2.4).sort((a,b)=>Math.abs(a.y-G.d)-Math.abs(b.y-G.d))[0];if(!p||p.u||G.inv>0)return;p.u=1;G.hit++;hurt(G.x,H*PYR,"p")}
 const wl=y=>cx(y)-HALF+bump(-1,y),wr=y=>cx(y)+HALF-bump(1,y);
 function startRun(i){
  size();cur=i;const s=ST[i],pq=s.soft+s.hard;
  G={s,d:0,t:0,x:200,tx:200,cargo:0,trail:[],pl:[],it:[],doors:[],fx:[],txt:[],score:0,streak:0,best:0,inv:0,slow:0,shake:0,
-  hit:0,ldlHit:0,miss:0,boost:0,rub:0,eff:{veg:0,shoe:0,gym:0,fry:0},swarm:0,res:s.res,hp:s.hp,end:false,met:false,ev:null,evDone:false,late:false,
+  hit:0,ldlHit:0,miss:0,boost:0,life:3+Math.floor(i/3),max:3+Math.floor(i/3),lost:0,ko:0,dead:false,eff:{veg:0,shoe:0,gym:0,zz:0,fry:0},swarm:0,res:s.res,hp:s.hp,end:false,met:false,ev:null,evDone:false,late:false,
   nP:800,nO:240,nD:560,nL:620,nI:i===1?700:850,bag:[],ds:1,
   gp:pq<.06?1e9:lerp(760,300,clamp(pq/.85,0,1)),gl:s.ldl?lerp(700,135,s.ldl):1e9};
  mode="run";show(null);$("#hud").classList.remove("met");$("#hg").textContent="목표 "+s.goal;$("#hy").textContent=(i+1)+"단계";
@@ -202,18 +204,19 @@ function addL(y){G.it.push({k:"l",y,x:clamp(cx(y)+R(-82,82),wl(y)+16,wr(y)-16),s
 function pop(x,y,t,c="#fff",s=19,b=0){G.txt.push({x,y,t,c,s,l:1,b,a:R(-.12,.12)})}
 function toot(){for(let i=0;i<7;i++)beep(R(62,105),.07,"sawtooth",.11,R(45,70),i*.055);for(let i=0;i<16;i++)G.fx.push({x:G.x+R(-12,12),y:H*PYR+18,vx:R(-95,95),vy:R(10,170),c:pick(["#b9d94a","#93b52c","#d8ee7f"]),r:R(9,20),l:1.3,o:1})}
 function burst(x,y,c,n=8){for(let i=0;i<n;i++){const a=R(0,6.3),v=R(50,190);G.fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c,r:R(2,5),l:1})}}
-function hurt(x,y,why){if(G.inv>0)return;G.inv=.9;G.shake=.35;G.slow=.5;const n=Math.min(G.cargo,3);G.cargo-=n;burst(x,y,"#fff",4+n*3);G.streak=0;
- pop(x,y-30,n?pick(SAY[why])+" -"+n:pick(SAY[why]),why==="l"?"#ffe21a":"#fff",24,1);beep(260,.12,"square",.08,90);beep(95,.22,"sawtooth",.07,48,.08);if(navigator.vibrate)try{navigator.vibrate(40)}catch(e){}}
+function hurt(x,y,why){if(G.inv>0)return;G.inv=1.15;G.shake=.4;G.life--;G.lost=.5;G.slow=.5;const n=Math.min(G.cargo,3);G.cargo-=n;burst(x,y,"#fff",4+n*3);G.streak=0;
+ pop(x,y-30,n?pick(SAY[why]):pick(SAY[why]),why==="l"?"#ffe21a":"#fff",24,1);beep(260,.12,"square",.08,90);beep(95,.22,"sawtooth",.07,48,.08);if(G.life===1)banner("하트 1개 남았다!!",1.3);if(G.life<=0){G.ko=1.7;G.txt=[];G.dead=true;G.ev=null;banner("꽥!! 배달원 기절!",1.6);[440,370,310,180].forEach((f,k)=>beep(f,.24,"square",.07,f*.8,.15+k*.2))};if(navigator.vibrate)try{navigator.vibrate(40)}catch(e){}}
 function add(n){G.score+=n;if(!G.met&&G.score>=G.s.goal){G.met=true;$("#hud").classList.add("met");banner("목표 달성!! 빠밤!",1.6);beep(660,.1);beep(880,.2,"sine",.12,0,.1)}}
-function take(i,sy){const L=LIFE[i.k];G.eff[i.k]=L.s;burst(i.x,sy,L.c,14);pop(G.x,H*PYR+135,L.t,L.c,23,1);
+function take(i,sy){const L=LIFE[i.k];G.eff[i.k]=L.s;let say=L.t;if(i.k==="zz"){if(G.life<G.max){G.life++;G.lost=-.5}else{add(5);say="꿀잠! 기운 펄펄 +5"}}burst(i.x,sy,L.c,14);pop(G.x,H*PYR+135,say,L.c,23,1);
  if(i.k==="fry"){add(10);G.swarm=1.5;beep(700,.1,"square",.05);beep(930,.14,"square",.05,0,.08);return}
  beep(440,.1,"triangle",.13);beep(660,.1,"triangle",.13,0,.08);beep(880,.16,"triangle",.13,0,.16);
  if(i.k==="veg"){toot();G.boost=1.1;for(const o of G.it)if(o.k==="l"&&Math.random()<.6){o.x2=1;burst(o.x,H*PYR-(o.y-G.d),"#ffd15c",5)}for(const p of G.pl)if(!p.h)p.z1=p.z*.45}}
 function tick(dt){
+ if(G.dead){G.t+=dt*.3;G.ko-=dt;G.shake-=dt;G.lost-=dt;G.beat=0;for(const p of G.fx){p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt*1.4}G.fx=G.fx.filter(p=>p.l>0);for(const p of G.txt)p.l-=dt*.6;G.txt=G.txt.filter(p=>p.l>0);if(G.ko<=0&&!G.end){G.end=true;finish()}return}
  G.t+=dt;const PY=H*PYR,s=G.s,left=s.len-G.t,E=G.eff;
  for(const k in E)E[k]-=dt;
  G.hp+=((E.shoe>0?s.hp*.2:s.hp)-G.hp)*Math.min(1,dt*3);G.res=E.gym>0?.02:clamp(s.res+(E.fry>0?.2:0),0,1);
- const beat=Math.pow(Math.max(0,Math.sin(G.t*6)),6);G.beat=beat;G.inv-=dt;G.slow-=dt;G.shake-=dt;
+ const beat=Math.pow(Math.max(0,Math.sin(G.t*6)),6);G.beat=beat;G.inv-=dt;G.lost+=G.lost>0?-Math.min(dt,G.lost):Math.min(dt,-G.lost);G.slow-=dt;G.shake-=dt;
  if(G.swarm>0&&(G.swarm-=dt)<=0){const n=6+Math.floor(cur/3);for(let i=0;i<n;i++)addL(G.d+PY+50+i*62);banner("느끼단이 몰려온다~!!",1.3)}
  if(s.ev&&!G.evDone&&!G.ev&&G.t>s.ev){G.ev={k:Math.random()<.6?"stroke":"heart",t:0};beep(220,.5,"sawtooth",.06,110);banner(G.ev.k==="stroke"?"어? 왼쪽이 말을 안 들어!":"으윽! 길이 꽉 막혔어!",2.4)}
  if(G.ev){G.ev.t+=dt;G.inv=.3;if(G.ev.t>2.6){ask();return}}
@@ -222,14 +225,14 @@ function tick(dt){
  if(keys.l)G.tx-=430*dt;if(keys.r)G.tx+=430*dt;G.tx=clamp(G.tx,30,370);
  let go=(G.tx-G.x)*Math.min(1,dt*14);if(G.ev&&G.ev.k==="stroke"&&go<0)go*=.12;G.x+=go;
  const a=wl(G.d)+17,b=wr(G.d)-17;
- if(G.x<a){if(bump(-1,G.d)>16&&G.inv<=0){G.hit++;hurt(G.x,PY,"p")}G.x=a;G.tx=Math.max(G.tx,a-6)}
- if(G.x>b){if(bump(1,G.d)>16&&G.inv<=0){G.hit++;hurt(G.x,PY,"p")}G.x=b;G.tx=Math.min(G.tx,b+6)}
+ if(G.x<a){if(bump(-1,G.d)>16)bonk(-1);G.x=a;G.tx=Math.max(G.tx,a-6)}
+ if(G.x>b){if(bump(1,G.d)>16)bonk(1);G.x=b;G.tx=Math.min(G.tx,b+6)}
  for(const p of G.pl)p.z+=(p.z1-p.z)*Math.min(1,dt*2.5);
  G.trail.push({d:G.d,x:G.x});while(G.trail.length>2&&G.trail[1].d<G.d-330)G.trail.shift();
  for(const i of G.it){if(i.x2)continue;const sy=PY-(i.y-G.d);
   if(i.k==="l"){
    if(E.shoe>0&&sy>-20&&sy<H){const dx=G.x-i.x,dy=G.d-i.y,q=Math.hypot(dx,dy)||1;if(q<185){i.x+=dx/q*430*dt;i.y+=dy/q*430*dt;if(q<28){i.x2=1;add(1);burst(i.x,sy,"#8ff0bd",6);beep(520+Math.random()*300,.07,"triangle",.09)}continue}}
-   if(sy>0){i.x+=i.s*16*dt;const e=i.s<0?wl(i.y)+i.r*.6:wr(i.y)-i.r*.6;if((i.x-e)*i.s>0)i.x=e}}
+   if(sy>0){i.x+=i.s*(16+cur*2)*dt;const e=i.s<0?wl(i.y)+i.r*.6:wr(i.y)-i.r*.6;if((i.x-e)*i.s>0)i.x=e}}
   if(Math.hypot(i.x-G.x,i.y-G.d)<(i.k==="o"?32:i.k==="l"?14+i.r:37)){
    if(i.k==="o"){if(G.cargo<12){i.x2=1;G.cargo++;beep(420+G.cargo*35,.07,"sine",.1)}}
    else if(i.k!=="l"){i.x2=1;take(i,sy)}
@@ -269,9 +272,10 @@ function hero(c,x,y,r,t,hd,tilt,m=0){const w=r*.14;c.save();c.translate(x,y);c.r
   c.lineWidth=r*.2;c.beginPath();c.moveTo(q*r*.9,r*.1);c.lineTo(q*r*1.36,-r*.28-u*r*.42);c.stroke();oc(c,q*r*1.4,-r*.32-u*r*.42,r*.2,"#fff",w)}
  oc(c,0,0,r,"#ff3b4e",w*1.3);circ(c,-r*.55,r*.36,r*.18,"#ff9aa5");circ(c,r*.55,r*.36,r*.18,"#ff9aa5");
  c.fillStyle=hd?"#16c47a":"#ffe21a";c.strokeStyle=K;c.lineWidth=w*1.2;c.beginPath();c.arc(0,-r*.2,r*.98,Math.PI*1.03,-Math.PI*.03);c.closePath();c.fill();c.stroke();c.fillStyle="#fff";c.beginPath();c.roundRect(-r*.36,-r*1.04,r*.72,r*.62,r*.14);c.fill();c.lineWidth=w*.7;c.stroke();label(c,"밥",0,-r*.71,r*.56,K);
- eye(c,-r*.34,r*.02,r*.33,t*7,w);eye(c,r*.34,r*.02,r*.28,-t*9+2,w);
+ if(m===2){c.lineWidth=r*.15;for(const q of[-1,1])for(const u of[-1,1]){c.beginPath();c.moveTo(q*r*.36-r*.2,r*.04-u*r*.2);c.lineTo(q*r*.36+r*.2,r*.04+u*r*.2);c.stroke()}}else{eye(c,-r*.34,r*.02,r*.33,t*7,w);eye(c,r*.34,r*.02,r*.28,-t*9+2,w)}
  c.fillStyle="#7a0b22";c.lineWidth=w;c.beginPath();if(m)c.ellipse(0,r*.62,r*.2,r*.26,0,0,7);else{c.arc(0,r*.42,r*.36,.05,Math.PI-.05);c.closePath()}c.fill();c.stroke();if(!m){c.fillStyle="#ff8fa0";c.beginPath();c.ellipse(0,r*.68,r*.18,r*.09,0,0,7);c.fill()}
  c.restore()}
+function heart(c,x,y,r,on){c.fillStyle=on?"#ff2e55":"#5b3a4c";c.strokeStyle=K;c.lineWidth=3.5;c.lineJoin="round";c.beginPath();c.moveTo(x,y+r);c.bezierCurveTo(x-r*1.7,y-r*.1,x-r*.95,y-r*1.25,x,y-r*.42);c.bezierCurveTo(x+r*.95,y-r*1.25,x+r*1.7,y-r*.1,x,y+r);c.fill();c.stroke();if(on)circ(c,x-r*.48,y-r*.36,r*.2,"#fff");else{c.lineWidth=2.5;c.beginPath();c.moveTo(x-2,y-r*.45);c.lineTo(x+4,y-r*.05);c.lineTo(x-4,y+r*.3);c.lineTo(x+1,y+r*.85);c.stroke()}}
 function sugar(c,x,y,r){c.save();c.translate(x,y);c.rotate(.2);c.fillStyle="#fff";c.strokeStyle=K;c.lineWidth=r*.24;c.beginPath();c.roundRect(-r,-r,r*2,r*2,r*.45);c.fill();c.stroke();circ(c,-r*.36,-r*.15,r*.16,K);circ(c,r*.36,-r*.15,r*.16,K);c.lineWidth=r*.16;c.beginPath();c.arc(0,r*.15,r*.3,.2,2.9);c.stroke();c.restore()}
 function label(c,t,x,y,s,f){c.fillStyle=f;c.font=s+"px "+FT;c.textAlign="center";c.textBaseline="middle";c.fillText(t,x,y)}
 function ldl(c,x,y,r,t=0){r*=1.18;c.save();c.translate(x,y);c.fillStyle="#ffc400";c.strokeStyle=K;c.lineWidth=r*.15;c.beginPath();for(let i=0;i<=24;i++){const a=i/24*6.2832,q=r*(1+.09*Math.sin(a*5+t*6));i?c.lineTo(Math.cos(a)*q,Math.sin(a)*q):c.moveTo(q,0)}c.closePath();c.fill();c.stroke();
@@ -312,10 +316,14 @@ function draw(){
  for(const i of G.it){const y=Y(i.y);if(y<-40||y>H+40)continue;if(i.k==="o")sugar(g,i.x,y+Math.sin(G.t*5+i.y)*2,9);else if(i.k==="l")ldl(g,i.x,y,i.r,G.t+i.y);else life(g,i.k,i.x,y+Math.sin(G.t*6)*3,22)}
  const tr=G.trail;let j=tr.length-1;for(let i=0;i<G.cargo;i++){const dd=d-(i+1)*21-8;while(j>0&&tr[j].d>dd)j--;sugar(g,(tr[j]||{x:G.x}).x,PY+(i+1)*21+8,9.5)}
  const hd=G.eff.shoe>0;if(hd&&(G.eff.shoe>1.5||Math.floor(G.t*8)%2)){g.globalAlpha=.2;circ(g,G.x,PY,95,"#8dffc8");g.globalAlpha=1;const a=G.t*3;for(const q of[0,Math.PI])hdlT(g,G.x+Math.cos(a+q)*54,PY+Math.sin(a+q)*34,17)}
- if(!(G.inv>0&&!G.ev&&Math.floor(G.t*14)%2))hero(g,G.x,PY,24*(1+(G.beat||0)*.08),G.t,hd,G.ev?.35*Math.sin(G.t*9):clamp((G.tx-G.x)/90,-.4,.4),G.slow>0||G.ev?1:0);
+ if(G.dead){const u=clamp((1.7-G.ko)/1.1,0,1);hero(g,G.x,PY-Math.sin(u*Math.PI)*70+u*26,24*(1+Math.sin(u*Math.PI)*.5),0,false,u*Math.PI*2.5,2);if(u>=1)for(let k=0;k<3;k++){const a=G.ko*7+k*2.1;label(g,"★",G.x+Math.cos(a)*36,PY-12+Math.sin(a)*12,20,"#ffe21a")}}
+ else if(!(G.inv>0&&!G.ev&&Math.floor(G.t*14)%2))hero(g,G.x,PY,24*(1+(G.beat||0)*.08),G.t,hd,G.ev?.35*Math.sin(G.t*9):clamp((G.tx-G.x)/90,-.4,.4),G.slow>0||G.ev?1:0);
  for(const p of G.fx){g.globalAlpha=clamp(p.l,0,1);p.o?oc(g,p.x,p.y,p.r,p.c,2.5):circ(g,p.x,p.y,p.r,p.c)}
  g.textAlign="center";g.textBaseline="middle";g.lineJoin="round";for(const p of G.txt){g.globalAlpha=clamp(p.l*3,0,1);const z=p.l>.9?1+(p.l-.9)*5:1;g.font=p.s+"px "+FT;const w=g.measureText(p.t).width/2+(p.b?20:8),x=clamp(p.x,Math.min(200,w*1.15),Math.max(200,W-w*1.15));g.save();g.translate(x,p.y);g.rotate(p.a);g.scale(z,z);if(p.b)boom(g,0,0,w,p.s*1.02,p.c);else{g.strokeStyle=K;g.lineWidth=6;g.strokeText(p.t,0,0)}g.fillStyle=p.b?K:p.c;g.fillText(p.t,0,0);g.restore()}g.globalAlpha=1;
  let ex=32;for(const k in G.eff)if(G.eff[k]>0){const L=LIFE[k];life(g,k,ex,112,15);g.strokeStyle=K;g.lineWidth=8;g.beginPath();g.arc(ex,112,22,0,7);g.stroke();g.strokeStyle=k==="fry"?"#ff8a1f":"#a8ff3e";g.lineWidth=4;g.beginPath();g.arc(ex,112,22,-1.57,-1.57+6.28*G.eff[k]/L.s);g.stroke();ex+=54}
+ g.fillStyle="#fff";g.strokeStyle=K;g.lineWidth=3;g.beginPath();g.roundRect(W-12-G.max*31-8,94,G.max*31+10,37,14);g.fill();g.stroke();
+ for(let k=0;k<G.max;k++){const j=k===G.life&&G.lost>0?1+G.lost*1.6:k===G.life-1&&G.lost<0?1-G.lost*1.4:G.life===1&&k===0?1+.14*Math.sin(G.t*11):1;heart(g,W-26-(G.max-1-k)*31,112,11.5*j,k<G.life)}
+ if(G.life<=1){const q=g.createRadialGradient(200,H*.5,H*.34,200,H*.5,H*.62);q.addColorStop(0,"rgba(255,0,40,0)");q.addColorStop(1,"rgba(255,0,40,"+(.42+.2*Math.sin(G.t*8))+")");g.fillStyle=q;g.fillRect(-20,-20,W+40,H+40)}
  if(G.ev){const t=clamp(G.ev.t,0,1);if(G.ev.k==="stroke"){const q=g.createLinearGradient(0,0,W*.75,0);q.addColorStop(0,"rgba(20,0,10,"+.85*t+")");q.addColorStop(1,"rgba(20,0,10,0)");g.fillStyle=q}else{const q=g.createRadialGradient(G.x,PY,60,G.x,PY,H*.6);q.addColorStop(0,"rgba(20,0,10,0)");q.addColorStop(1,"rgba(20,0,10,"+(.75+.2*Math.sin(G.t*9))*t+")");g.fillStyle=q}g.fillRect(-20,-20,W+40,H+40)}
 }
 /* 단계 소개 그림 */
@@ -343,13 +351,13 @@ function home(){mode="title";G=null;const all=ST.every((_,i)=>P.s[i]>0),nx=Math.
  $("#list").innerHTML=TIER.map((t,k)=>`<div class="tier"><span class="tag">${t} ${WHO[k]}</span><div class="tg">${[0,1,2].map(j=>{const i=k*3+j,s=ST[i],o=i<=P.open;return `<button class="st" data-i="${i}" ${o?"":"disabled"}><b>${i+1}</b><span>${s.n}</span>${o?`<em class="stars" style="font-style:normal" aria-label="별 ${P.s[i]||0}개">${stars(P.s[i]||0)}</em>`:`<em style="font-style:normal" aria-label="잠김">🔒</em>`}</button>`}).join("")}</div></div>`).join("");
  document.querySelectorAll(".st").forEach(b=>b.onclick=()=>intro(+b.dataset.i));show("title")}
 function intro(i){mode="intro";cur=i;const s=ST[i];beep(500,.06);$("#iN").textContent=(i+1)+"단계, "+WHO[Math.floor(i/3)];$("#iT").textContent=s.n;$("#iD").textContent=s.d;
- $("#iI").innerHTML=s.nw.map(k=>`<div class="les" style="display:flex;gap:12px;align-items:center;padding:12px 16px"><span style="font-size:34px;line-height:1">${LIFE[k].i}</span><span style="font-size:18px;line-height:1.4">${LIFE[k].d}!</span></div>`).join("");
+ $("#iI").innerHTML=s.nw.length?`<div class="les" style="padding:8px 14px;margin-top:10px">${s.nw.map(k=>`<div style="display:flex;gap:12px;align-items:center;padding:5px 0"><span style="font-size:32px;line-height:1">${LIFE[k].i}</span><span style="font-size:17px;line-height:1.35">${LIFE[k].d}!</span></div>`).join("")}</div>`:"";
  $("#iG").textContent=s.len+"초 안에 "+s.goal+"점!";art(i);show("intro")}
-function tip(){const a=[[G.miss*2,"문이 뻑뻑할 땐 문 쪽 벽에 착! 붙어서 지나가 봐. 🏋️를 주우면 활짝 열려!"],[G.hit*1.6,"벽에 뭐가 보이면 미리 반대쪽으로 슝! 말랑이는 🥗 방귀로 작아지는데 돌덩이는 안 돼!"],[G.ldlHit*1.5,G.s.it.includes("shoe")?"느끼단이 많을 땐 👟부터 주워! 청소차가 다 쓸어 줄 거야.":"느끼단이 많을 땐 🥗부터! 방귀로 날려 버려!"],[.5,"포도당을 싣고 세포 옆을 가까이 지나가야 배달돼. 안 끊기면 점수가 뻥튀기!"]].sort((x,y)=>y[0]-x[0]);return a[0][1]}
-function finish(){mode="res";const i=cur,s=ST[i],q=star3(s);let n=G.score>=q[2]?3:G.score>=q[1]?2:G.score>=q[0]?1:0;if(G.late&&n>2)n=2;
- const nb=G.score>(P.best[i]||0);if(nb)P.best[i]=G.score;if(n){P.s[i]=Math.max(P.s[i]||0,n);P.open=Math.max(P.open,Math.min(i+1,8));P.fail[i]=0}else P.fail[i]=(P.fail[i]||0)+1;save();
- $("#res").classList.toggle("lose",!n);$("#rN").textContent=(i+1)+"단계, "+WHO[Math.floor(i/3)];$("#rT").textContent=["으악! 배달 실패!","배달 성공!!","배달 좀 하는데?!","전설의 배달왕!!!"][n];$("#rS").innerHTML=stars(n);
- $("#rP").textContent=G.score+"점! "+(n===0?q[0]-G.score+"점만 더!":n<3?(G.late&&G.score>=q[2]?"119를 바로 부르면 별 3개":q[n]+"점이면 별 "+(n+1)+"개"):nb?"최고 기록!!":"");
+function tip(){const a=[[G.dead?0:G.miss*2,"문이 뻑뻑할 땐 문 쪽 벽에 착! 붙어서 지나가 봐. 🏋️를 주우면 활짝 열려!"],[G.hit*1.6,"벽에 뭐가 보이면 미리 반대쪽으로 슝! 말랑이는 🥗 방귀로 작아지는데 돌덩이는 안 돼!"],[G.ldlHit*1.5,G.s.it.includes("shoe")?"느끼단이 많을 땐 👟부터 주워! 청소차가 다 쓸어 줄 거야.":"느끼단이 많을 땐 🥗부터! 방귀로 날려 버려!"],[.5,"포도당을 싣고 세포 옆을 가까이 지나가야 배달돼. 안 끊기면 점수가 뻥튀기!"]].sort((x,y)=>y[0]-x[0]);return a[0][1]}
+function finish(){mode="res";const i=cur,s=ST[i],q=star3(s);let n=G.score>=q[2]?3:G.score>=q[1]?2:G.score>=q[0]?1:0;if(G.late&&n>2)n=2;if(G.dead)n=0;
+ const nb=!G.dead&&G.score>(P.best[i]||0);if(nb)P.best[i]=G.score;if(n){P.s[i]=Math.max(P.s[i]||0,n);P.open=Math.max(P.open,Math.min(i+1,8));P.fail[i]=0}else P.fail[i]=(P.fail[i]||0)+1;save();
+ $("#res").classList.toggle("lose",!n);$("#rN").textContent=(i+1)+"단계, "+WHO[Math.floor(i/3)];$("#rT").textContent=[G.dead?"게임 오버!!":"으악! 배달 실패!","배달 성공!!","배달 좀 하는데?!","전설의 배달왕!!!"][n];$("#rS").innerHTML=stars(n);
+ $("#rP").textContent=G.dead?"하트가 다 깨졌어… "+G.score+"점에서 기절":G.score+"점! "+(n===0?q[0]-G.score+"점만 더!":n<3?(G.late&&G.score>=q[2]?"119를 바로 부르면 별 3개":q[n]+"점이면 별 "+(n+1)+"개"):nb?"최고 기록!!":"");
  $("#rL").innerHTML=n?s.l:tip();
  $("#rX").innerHTML=n&&i===8?`<div class="les">🏠 우리 집 비밀 미션<ul class="mis"><li>🚶 가족이랑 저녁 산책하기</li><li>🥬 채소 반찬 한 입 더 먹기</li><li>🩺 어른한테 물어보기 “혈압 재 봤어요?”</li></ul></div>`:"";
  const N=$("#bNext"),A=$("#bAgain"),K=$("#bSkip");K.style.display="none";
