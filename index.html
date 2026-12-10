@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#ffd000">
 <title>몸속 배송단</title>
-<meta name="description" content="30대 내 몸에서 60대 내 몸까지, 혈관을 달리며 건강 상식을 줍는 B급 배송 게임">
-<meta property="og:title" content="몸속 배송단"><meta property="og:description" content="30대 내 몸에서 60대 내 몸까지, 혈관을 달리며 건강 상식을 줍는 B급 배송 게임">
+<meta name="description" content="젊은이 몸에서 노년의 몸까지, 혈관을 달리며 건강 상식을 줍는 B급 배송 게임">
+<meta property="og:title" content="몸속 배송단"><meta property="og:description" content="젊은이 몸에서 노년의 몸까지, 혈관을 달리며 건강 상식을 줍는 B급 배송 게임">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&display=swap" rel="stylesheet">
 <style>
@@ -158,7 +158,7 @@ const ST=[
   d:"어제 회식했나? 느끼단이 더 많아졌다! 운동화로 청소차를 불러요!",
   l:"청소왕 이름은 <b>HDL</b>! 남은 콜레스테롤을 간으로 싣고 가요. 꾸준히 걷고 뛰면 HDL에 도움이 돼요. 오늘 퇴근길, 한 정거장 먼저 내려 볼까요?"},
  {n:"벽에 낀 찐득이",k:"죽종",v:254,len:28,goal:85,ldl:0.55,soft:0.6,hard:0,res:0.1,hp:0.15,it:["veg", "shoe", "fry", "zz"],nw:["fry"],
-  d:"어느새 40대! 하트가 4개로 늘었어요. 벽에 찐득이가 껴서 길이 좁아요. 아직 말랑하니까 채소 방귀로 줄여 버려요!",
+  d:"어느새 중년! 하트가 4개로 늘었어요. 벽에 찐득이가 껴서 길이 좁아요. 아직 말랑하니까 채소 방귀로 줄여 버려요!",
   l:"혈관 벽에 LDL이 쌓여서 생긴 찐득이, 진짜 이름은 <b>죽종</b>이에요. 말랑할 때 관리하면 줄일 기회가 있어요. 오늘 점심엔 채소 반찬 하나 더!"},
  {n:"뻑뻑한 문짝",k:"인슐린 저항성",v:258,len:29,goal:75,ldl:0.5,soft:0.4,hard:0,res:0.85,hp:0.15,it:["gym", "gym", "veg", "shoe", "fry", "zz"],nw:["gym"],
   d:"열쇠를 꽂아도 문이 끼이익… 문에 착 붙어서 지나가거나 운동을 먼저 주워요!",
@@ -167,7 +167,7 @@ const ST=[
   d:"심장이 쿵! 할 때마다 물살이 콸콸! 운동화를 주우면 잠잠해져요.",
   l:"물살이 너무 센 게 <b>고혈압</b>이에요. 거의 티가 안 나서 재 봐야 알아요. 짠 국물은 남기고, 산책은 챙기고! 그런데 마지막으로 혈압 잰 게 언제예요?"},
  {n:"찐득이가 돌로",k:"동맥경화",v:266,len:31,goal:80,ldl:0.45,soft:0.2,hard:0.6,res:0.45,hp:0.5,it:["veg", "shoe", "gym", "fry", "zz"],nw:[],
-  d:"벌써 60대! 하트는 5개! 찐득이가 돌이 됐어요. 방귀로도 안 없어지니까 무조건 피해요!",
+  d:"벌써 노년! 하트는 5개! 찐득이가 돌이 됐어요. 방귀로도 안 없어지니까 무조건 피해요!",
   l:"찐득이에 칼슘이 붙어 딱딱해지고 길이 좁아진 게 <b>동맥경화</b>예요. 그래서 말랑할 때 미리 관리하는 게 최고! 담배 연기도 혈관 벽을 다치게 해요."},
  {n:"우당탕 대소동",k:"대사증후군",v:272,len:33,goal:75,ldl:0.62,soft:0.35,hard:0.45,res:0.75,hp:0.75,it:["veg", "shoe", "gym", "fry", "zz"],nw:[],
   d:"느끼단, 찐득이, 뻑뻑한 문, 급류가 한꺼번에 와르르! 뭐부터 주울래요?",
@@ -175,7 +175,7 @@ const ST=[
  {n:"골든타임, 바로 119",k:"바로 119",v:276,len:36,goal:90,ldl:0.58,soft:0.3,hard:0.5,res:0.75,hp:0.75,it:["veg", "shoe", "gym", "fry", "zz"],nw:[],ev:13,
   d:"달리다 보면 내 몸이 위험 신호를 보내요. 뭘 해야 할지 바로 골라요!",
   l:"얼굴 한쪽이 처질 때, 한쪽 팔다리에 힘이 없을 때, 말이 어눌할 때, 가슴이 꽉 눌리듯 아플 때! 1초도 고민 말고 <b>119</b>! 직접 운전하지 말고, 괜찮아진 것 같아도 119!"}];
-const TIER=["초급","중급","고급"],WHO=["30대 내 몸","40대 내 몸","60대 내 몸"];
+const TIER=["초급","중급","고급"],WHO=["젊은이 몸속","중년 몸속","노년 몸속"];
 const star3=s=>[s.goal,Math.round(s.goal*1.5/5)*5,Math.round(s.goal*2.1/5)*5];
 let P={open:0,s:[],best:[],fail:[]};try{P=Object.assign(P,JSON.parse(localStorage.getItem("body-delivery")||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem("body-delivery",JSON.stringify(P))}catch(e){}};
