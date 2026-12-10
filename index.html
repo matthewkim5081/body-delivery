@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#ffd000">
 <title>몸속 배송단</title>
+<meta name="description" content="30대 내 몸에서 60대 내 몸까지, 혈관을 달리며 건강 상식을 줍는 B급 배송 게임">
+<meta property="og:title" content="몸속 배송단"><meta property="og:description" content="30대 내 몸에서 60대 내 몸까지, 혈관을 달리며 건강 상식을 줍는 B급 배송 게임">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&display=swap" rel="stylesheet">
 <style>
@@ -56,6 +58,7 @@ button:focus-visible{outline:4px solid #0a5cff;outline-offset:2px}
 #res.lose{background:repeating-conic-gradient(from 0deg at 50% 20%,#c9b6ff 0 10deg,#b79dff 10deg 20deg)}
 .les{background:#fff;border:4px solid var(--k);border-radius:18px;padding:14px 16px;margin-top:14px;font-size:19px;line-height:1.5;box-shadow:5px 5px 0 var(--k)}
 .les b{font-weight:400;background:var(--y);padding:0 5px;border-radius:6px}
+#res.lose .lk{display:none}.lk{margin-top:16px;text-align:center}.lk p{font-size:17px}.lk b{font-weight:400}.lk div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}.lk a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 6px;background:var(--c);color:var(--k);text-decoration:none;font-size:17px;line-height:1.2;border:3px solid var(--k);border-radius:14px;box-shadow:0 4px 0 var(--k)}.lk a:active{transform:translateY(3px);box-shadow:0 1px 0 var(--k)}.lk a:focus-visible{outline:4px solid #0a5cff;outline-offset:2px}
 .c{text-align:center}
 .mis{list-style:none;padding:0;margin:8px 0 0;font-size:19px;line-height:1.4}.mis li{padding:5px 0}
 </style>
@@ -73,11 +76,11 @@ button:focus-visible{outline:4px solid #0a5cff;outline-offset:2px}
 
   <div class="scr on" id="title">
     <div class="top"><h1>몸속<br>배송단</h1><canvas id="tA" width="340" height="340"></canvas></div>
-    <p style="margin-top:8px">배고픈 세포한테 밥 배달 가즈아~!</p>
+    <p style="margin-top:8px">오늘도 야근하는 내 세포들한테 밥 배달 가즈아~!</p>
     <button class="big" id="bGo" style="margin-top:14px"></button>
     <div id="list"></div>
     <div class="sp"></div>
-    <p class="mut c" style="margin-top:8px">재미로 배우는 게임이야. 아프면 어른한테 말하고 병원에 가자!</p>
+    <p class="mut c" style="margin-top:8px">재미로 배우는 게임입니다. 증상이 있으면 병원에 가세요.</p>
   </div>
 
   <div class="scr" id="intro">
@@ -99,9 +102,10 @@ button:focus-visible{outline:4px solid #0a5cff;outline-offset:2px}
     <p class="c" id="rP"></p>
     <div class="les" id="rL"></div>
     <div id="rX"></div>
+    <div class="lk"><p>더 알고 싶다면, <b>매튜의 건강공부 노트</b></p><div><a href="https://healthstudynote.com/13-vessels/" target="_blank" rel="noopener">📖 혈관 노트 읽기</a><a href="https://www.instagram.com/matthew_healthstudy/" target="_blank" rel="noopener">📷 인스타 보기</a></div></div>
     <div class="sp"></div>
     <button class="big" id="bNext"></button>
-    <button class="big sub" id="bSkip">어려워… 넘어갈래</button>
+    <button class="big sub" id="bSkip">어려워요… 넘어갈래요</button>
     <button class="big sub" id="bAgain">이 단계 또 하기</button>
     <button class="big sub" data-home>처음 화면</button>
   </div>
@@ -133,11 +137,11 @@ let AC;function beep(f,t=.09,type="sine",v=.12,to,at=0){try{AC=AC||new (window.A
 
 /* ---------- 길에서 줍는 생활 ---------- */
 const LIFE={
- veg:{i:"🥗",t:"채소 방귀 뿌웅~!!",d:"채소를 먹으면 방귀가 뿌웅! LDL이 도망가고 말랑한 찐득이도 쪼그라들어",c:"#c8ff5a",s:8},
- shoe:{i:"👟",t:"달려라 청소왕 HDL!",d:"운동화를 주우면 초록 청소차 HDL이 LDL을 싹 쓸어 가",c:"#8dffc8",s:7},
- gym:{i:"🏋️",t:"으랏차차! 문짝 활짝!",d:"영차영차 운동! 뻑뻑한 문이 한동안 활짝 열려",c:"#8fe9ff",s:9},
- zz:{i:"😴",t:"꿀잠! 체력 +1",d:"푹 자면 깨진 하트가 하나 살아나",c:"#ffb3d9",s:0},
- fry:{i:"🍗",t:"치킨이닷! +10",d:"치킨이랑 콜라! 바로 10점! 그런데 잠시 뒤에 느끼단이 우르르 몰려와",c:"#ffd24a",s:7}};
+ veg:{i:"🥗",t:"채소 방귀 뿌웅~!!",d:"채소를 먹으면 방귀가 뿌웅! LDL이 도망가고 말랑한 찐득이도 쪼그라들어요",c:"#c8ff5a",s:8},
+ shoe:{i:"👟",t:"달려라 청소왕 HDL!",d:"운동화를 주우면 초록 청소차 HDL이 LDL을 싹 쓸어 가요",c:"#8dffc8",s:7},
+ gym:{i:"🏋️",t:"으랏차차! 문짝 활짝!",d:"작심삼일이라도 운동! 뻑뻑한 문이 한동안 활짝 열려요",c:"#8fe9ff",s:9},
+ zz:{i:"😴",t:"꿀잠! 체력 +1",d:"푹 자면 깨진 하트가 하나 살아나요",c:"#ffb3d9",s:0},
+ fry:{i:"🍗",t:"야식 치킨이닷! +10",d:"퇴근 후 야식 치킨에 콜라! 바로 10점! 그런데 잠시 뒤에 느끼단이 우르르 몰려와요",c:"#ffd24a",s:7}};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const SAY={hungry:["배고파~!","밥 줘!!","꼬르륵…","여기여기!","현기증 나…"],stiff:["문이 안 열려!","끼이익…","열쇠 꽂았는데!","으으윽…"],yum:["냠냠!","꿀맛!!","꺼억~","최고야!"],sad:["힝…","가지 마~","내 밥!!"],
  l:["으악! 느끼해!","미끄덩~!","웩! 기름!"],p:["철푸덕!","꽈당!!","아야야!"]};
@@ -145,33 +149,33 @@ const SAY={hungry:["배고파~!","밥 줘!!","꼬르륵…","여기여기!","현
 /* ---------- 9단계 ---------- */
 const ST=[
  {n:"첫 배달이다!",k:"혈관은 배송길",v:215,len:25,goal:80,ldl:0,soft:0,hard:0,res:0,hp:0.05,it:[],nw:[],
-  d:"밥을 먹으면 몸속에서 포도당으로 변신! 하얀 밥알 포도당을 줍줍해서 배고픈 세포 옆을 슝 지나가면 배달 끝!",
-  l:"밥은 배 속에서 잘게 쪼개져 <b>포도당</b>이 돼. 포도당은 혈관이라는 <b>배송길</b>을 달려 온몸의 세포한테 가고, 세포는 그걸로 힘을 내!"},
+  d:"밥을 먹으면 몸속에서 포도당으로 변신! 하얀 밥알 포도당을 주워서 배고픈 세포 옆을 슝 지나가면 배달 끝!",
+  l:"밥은 배 속에서 잘게 쪼개져 <b>포도당</b>이 돼요. 포도당은 혈관이라는 <b>배송길</b>을 달려 온몸의 세포로 가고, 세포는 그걸로 힘을 내요. 오늘 출근한 힘도 이 배달 덕분!"},
  {n:"느끼단 등장",k:"LDL 콜레스테롤",v:238,len:26,goal:75,ldl:0.55,soft:0,hard:0,res:0,hp:0.05,it:["veg"],nw:["veg"],
-  d:"기름 줄줄 LDL한테 부딪히면 하트가 깨져! 하트가 다 깨지면 게임 오버!",
-  l:"느끼단 이름은 <b>LDL</b>! 몸에 필요한 재료지만 너무 많으면 혈관 벽에 찐득하게 붙어. 채소, 콩, 잡곡밥이 LDL을 줄여 줘. 방귀는 장 속 세균이 섬유질을 냠냠하고 만든 가스야!"},
+  d:"기름 줄줄 LDL한테 부딪히면 하트가 깨져요! 하트가 다 깨지면 게임 오버!",
+  l:"느끼단 이름은 <b>LDL</b>! 몸에 필요한 재료지만 너무 많으면 혈관 벽에 찐득하게 붙어요. 채소, 콩, 잡곡밥이 LDL을 줄이는 데 도움이 돼요. 참고로 방귀는 장 속 세균이 섬유질을 먹고 만든 가스예요!"},
  {n:"청소왕 HDL",k:"HDL 콜레스테롤",v:252,len:27,goal:95,ldl:0.85,soft:0,hard:0,res:0,hp:0.1,it:["shoe", "zz", "shoe", "veg"],nw:["shoe", "zz"],
-  d:"느끼단이 더 많아졌다! 운동화를 주워서 청소차를 불러!",
-  l:"청소왕 이름은 <b>HDL</b>! 남은 콜레스테롤을 간으로 싣고 가. 신나게 걷고 뛰면 HDL한테 도움이 돼."},
+  d:"어제 회식했나? 느끼단이 더 많아졌다! 운동화로 청소차를 불러요!",
+  l:"청소왕 이름은 <b>HDL</b>! 남은 콜레스테롤을 간으로 싣고 가요. 꾸준히 걷고 뛰면 HDL에 도움이 돼요. 오늘 퇴근길, 한 정거장 먼저 내려 볼까요?"},
  {n:"벽에 낀 찐득이",k:"죽종",v:254,len:28,goal:85,ldl:0.55,soft:0.6,hard:0,res:0.1,hp:0.15,it:["veg", "shoe", "fry", "zz"],nw:["fry"],
-  d:"아빠 몸속으로 출동! 하트가 4개로 늘었어. 벽에 찐득이가 껴서 길이 좁아. 아직 말랑하니까 채소 방귀로 줄여 버려!",
-  l:"혈관 벽에 LDL이 쌓여서 생긴 찐득이, 진짜 이름은 <b>죽종</b>이야. 말랑할 때 관리하면 줄일 기회가 있어. 오늘 아빠한테 채소 반찬 하나 더!"},
+  d:"어느새 40대! 하트가 4개로 늘었어요. 벽에 찐득이가 껴서 길이 좁아요. 아직 말랑하니까 채소 방귀로 줄여 버려요!",
+  l:"혈관 벽에 LDL이 쌓여서 생긴 찐득이, 진짜 이름은 <b>죽종</b>이에요. 말랑할 때 관리하면 줄일 기회가 있어요. 오늘 점심엔 채소 반찬 하나 더!"},
  {n:"뻑뻑한 문짝",k:"인슐린 저항성",v:258,len:29,goal:75,ldl:0.5,soft:0.4,hard:0,res:0.85,hp:0.15,it:["gym", "gym", "veg", "shoe", "fry", "zz"],nw:["gym"],
-  d:"열쇠를 꽂아도 문이 끼이익… 문에 착 붙어서 지나가거나 운동을 먼저 주워!",
-  l:"인슐린이라는 열쇠가 있는데도 문이 잘 안 열리는 걸 <b>인슐린 저항성</b>이라고 해. 단 음료는 줄이고 몸을 움직이면 문이 부드러워져."},
+  d:"열쇠를 꽂아도 문이 끼이익… 문에 착 붙어서 지나가거나 운동을 먼저 주워요!",
+  l:"인슐린이라는 열쇠가 있는데도 문이 잘 안 열리는 걸 <b>인슐린 저항성</b>이라고 해요. 단 음료는 줄이고 몸을 움직이면 문이 부드러워져요. 점심 먹고 달달한 커피 대신 10분 산책 어때요?"},
  {n:"쿵쾅쿵쾅 급류",k:"고혈압",v:262,len:30,goal:85,ldl:0.5,soft:0.45,hard:0,res:0.35,hp:0.95,it:["shoe", "shoe", "veg", "gym", "fry", "zz"],nw:[],
-  d:"심장이 쿵! 할 때마다 물살이 콸콸! 운동화를 주우면 잠잠해져.",
-  l:"물살이 너무 센 게 <b>고혈압</b>이야. 거의 티가 안 나서 재 봐야 알아. 짠 국물은 조금만, 산책은 같이! 아빠한테 물어봐. “혈압 재 봤어?”"},
+  d:"심장이 쿵! 할 때마다 물살이 콸콸! 운동화를 주우면 잠잠해져요.",
+  l:"물살이 너무 센 게 <b>고혈압</b>이에요. 거의 티가 안 나서 재 봐야 알아요. 짠 국물은 남기고, 산책은 챙기고! 그런데 마지막으로 혈압 잰 게 언제예요?"},
  {n:"찐득이가 돌로",k:"동맥경화",v:266,len:31,goal:80,ldl:0.45,soft:0.2,hard:0.6,res:0.45,hp:0.5,it:["veg", "shoe", "gym", "fry", "zz"],nw:[],
-  d:"할머니 몸속으로 출동! 하트는 5개! 찐득이가 돌이 됐어. 방귀로도 안 없어지니까 무조건 피해!",
-  l:"찐득이에 칼슘이 붙어 딱딱해지고 길이 좁아진 게 <b>동맥경화</b>야. 그래서 말랑할 때 미리 관리하는 게 최고! 담배 연기도 혈관 벽을 다치게 해."},
+  d:"벌써 60대! 하트는 5개! 찐득이가 돌이 됐어요. 방귀로도 안 없어지니까 무조건 피해요!",
+  l:"찐득이에 칼슘이 붙어 딱딱해지고 길이 좁아진 게 <b>동맥경화</b>예요. 그래서 말랑할 때 미리 관리하는 게 최고! 담배 연기도 혈관 벽을 다치게 해요."},
  {n:"우당탕 대소동",k:"대사증후군",v:272,len:33,goal:75,ldl:0.62,soft:0.35,hard:0.45,res:0.75,hp:0.75,it:["veg", "shoe", "gym", "fry", "zz"],nw:[],
-  d:"느끼단, 찐득이, 뻑뻑한 문, 급류가 한꺼번에 와르르! 뭐부터 주울래?",
-  l:"허리둘레, 중성지방, HDL, 혈압, 혈당. 다섯 개 중에 세 개 이상 걸리면 <b>대사증후군</b>이야. 서로 친구라서 같이 나빠지고, 같이 좋아져!"},
- {n:"할머니를 구해라",k:"바로 119",v:276,len:36,goal:90,ldl:0.58,soft:0.3,hard:0.5,res:0.75,hp:0.75,it:["veg", "shoe", "gym", "fry", "zz"],nw:[],ev:13,
-  d:"달리다 보면 할머니가 위험 신호를 보내. 뭘 해야 할지 바로 골라!",
-  l:"얼굴 한쪽이 처질 때, 한쪽 팔다리에 힘이 없을 때, 말이 어눌할 때, 가슴이 꽉 눌리듯 아플 때! 바로 어른을 부르고 <b>119</b>! 괜찮아진 것 같아도 119!"}];
-const TIER=["초급","중급","고급"],WHO=["내 몸속","아빠 몸속","할머니 몸속"];
+  d:"느끼단, 찐득이, 뻑뻑한 문, 급류가 한꺼번에 와르르! 뭐부터 주울래요?",
+  l:"허리둘레, 중성지방, HDL, 혈압, 혈당. 다섯 개 중에 세 개 이상 걸리면 <b>대사증후군</b>이에요. 서로 친구라서 같이 나빠지고, 같이 좋아져요. 내 검진표엔 몇 개나 있어요?"},
+ {n:"골든타임, 바로 119",k:"바로 119",v:276,len:36,goal:90,ldl:0.58,soft:0.3,hard:0.5,res:0.75,hp:0.75,it:["veg", "shoe", "gym", "fry", "zz"],nw:[],ev:13,
+  d:"달리다 보면 내 몸이 위험 신호를 보내요. 뭘 해야 할지 바로 골라요!",
+  l:"얼굴 한쪽이 처질 때, 한쪽 팔다리에 힘이 없을 때, 말이 어눌할 때, 가슴이 꽉 눌리듯 아플 때! 1초도 고민 말고 <b>119</b>! 직접 운전하지 말고, 괜찮아진 것 같아도 119!"}];
+const TIER=["초급","중급","고급"],WHO=["30대 내 몸","40대 내 몸","60대 내 몸"];
 const star3=s=>[s.goal,Math.round(s.goal*1.5/5)*5,Math.round(s.goal*2.1/5)*5];
 let P={open:0,s:[],best:[],fail:[]};try{P=Object.assign(P,JSON.parse(localStorage.getItem("body-delivery")||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem("body-delivery",JSON.stringify(P))}catch(e){}};
@@ -252,14 +256,14 @@ function tick(dt){
 
 /* ---------- 위험 신호 ---------- */
 function ask(){mode="alert";const h=G.ev.k==="heart";
- $("#aT").textContent=h?"할머니가 가슴이 꽉 눌리듯 아프대! 식은땀도 나!":"할머니가 한쪽 팔에 힘이 없대! 말도 어눌해!";$("#aD").textContent="어떡하지?! 빨리 골라!";
- const o=[["좀 쉬면 낫겠지 뭐~",0],["내일 병원 가자~",0],["지금 바로 119!!",1]].sort(()=>Math.random()-.5),B=$("#aB");B.innerHTML="";
+ $("#aT").textContent=h?"가슴이 꽉 눌리듯 아파요! 식은땀도 나요!":"한쪽 팔에 힘이 안 들어가요! 말도 어눌해요!";$("#aD").textContent="어떡하죠?! 빨리 골라요!";
+ const o=[["좀 쉬면 낫겠지 뭐~",0],["내일 출근했다가 병원 가지 뭐~",0],["지금 바로 119!!",1]].sort(()=>Math.random()-.5),B=$("#aB");B.innerHTML="";
  o.forEach(([t,ok])=>{const b=document.createElement("button");b.className="big sub";b.textContent=t;b.onclick=()=>ok?rescue():wrong(h);B.append(b)});show("alert");$("#hud").style.display=""}
-function wrong(h){G.late=true;beep(160,.3,"triangle",.12,90);$("#aT").textContent="땡!! 기다리면 큰일 나!";
- $("#aD").textContent=(h?"심장":"뇌")+" 혈관이 막혔을 수도 있어. 병원에 빨리 갈수록 치료하기 좋아. 괜찮아진 것 같아도 바로 119!";
+function wrong(h){G.late=true;beep(160,.3,"triangle",.12,90);$("#aT").textContent="땡!! 기다리면 큰일 나요!";
+ $("#aD").textContent=(h?"심장":"뇌")+" 혈관이 막혔을 수도 있어요. 병원에 빨리 갈수록 치료하기 좋아요. 괜찮아진 것 같아도 바로 119!";
  const B=$("#aB");B.innerHTML="";const b=document.createElement("button");b.className="big";b.textContent="119 부르기!!";b.onclick=rescue;B.append(b)}
 function rescue(){G.ev=null;G.evDone=true;G.inv=2;for(const p of G.pl)if(p.y<G.d+1300&&p.y>G.d)p.z1=0;for(const i of G.it)if(i.k==="l")i.x2=1;G.nL=Math.max(G.nL,G.d+H+500);G.tx=G.x;
- mode="run";show(null);banner(G.late?"삐뽀삐뽀! 다음엔 바로 불러!":"삐뽀삐뽀! 막힌 길 뚫렸다!!",2.4);if(!G.late)add(15);for(let i=0;i<4;i++){beep(780,.18,"triangle",.09,0,i*.4);beep(580,.18,"triangle",.09,0,i*.4+.2)}}
+ mode="run";show(null);banner(G.late?"삐뽀삐뽀! 다음엔 바로 불러요!":"삐뽀삐뽀! 막힌 길 뚫렸다!!",2.4);if(!G.late)add(15);for(let i=0;i<4;i++){beep(780,.18,"triangle",.09,0,i*.4);beep(580,.18,"triangle",.09,0,i*.4+.2)}}
 
 /* ---------- 그리기 ---------- */
 function circ(c,x,y,r,f){c.fillStyle=f;c.beginPath();c.arc(x,y,Math.max(0,r),0,7);c.fill()}
@@ -353,13 +357,13 @@ function home(){mode="title";G=null;const all=ST.every((_,i)=>P.s[i]>0),nx=Math.
 function intro(i){mode="intro";cur=i;const s=ST[i];beep(500,.06);$("#iN").textContent=(i+1)+"단계, "+WHO[Math.floor(i/3)];$("#iT").textContent=s.n;$("#iD").textContent=s.d;
  $("#iI").innerHTML=s.nw.length?`<div class="les" style="padding:8px 14px;margin-top:10px">${s.nw.map(k=>`<div style="display:flex;gap:12px;align-items:center;padding:5px 0"><span style="font-size:32px;line-height:1">${LIFE[k].i}</span><span style="font-size:17px;line-height:1.35">${LIFE[k].d}!</span></div>`).join("")}</div>`:"";
  $("#iG").textContent=s.len+"초 안에 "+s.goal+"점!";art(i);show("intro")}
-function tip(){const a=[[G.dead?0:G.miss*2,"문이 뻑뻑할 땐 문 쪽 벽에 착! 붙어서 지나가 봐. 🏋️를 주우면 활짝 열려!"],[G.hit*1.6,"벽에 뭐가 보이면 미리 반대쪽으로 슝! 말랑이는 🥗 방귀로 작아지는데 돌덩이는 안 돼!"],[G.ldlHit*1.5,G.s.it.includes("shoe")?"느끼단이 많을 땐 👟부터 주워! 청소차가 다 쓸어 줄 거야.":"느끼단이 많을 땐 🥗부터! 방귀로 날려 버려!"],[.5,"포도당을 싣고 세포 옆을 가까이 지나가야 배달돼. 안 끊기면 점수가 뻥튀기!"]].sort((x,y)=>y[0]-x[0]);return a[0][1]}
+function tip(){const a=[[G.dead?0:G.miss*2,"문이 뻑뻑할 땐 문 쪽 벽에 착! 붙어서 지나가 봐요. 🏋️를 주우면 활짝 열려요!"],[G.hit*1.6,"벽에 뭐가 보이면 미리 반대쪽으로 슝! 말랑이는 🥗 방귀로 작아지는데 돌덩이는 안 돼요!"],[G.ldlHit*1.5,G.s.it.includes("shoe")?"느끼단이 많을 땐 👟부터 주워요! 청소차가 다 쓸어 줄 거예요.":"느끼단이 많을 땐 🥗부터! 방귀로 날려 버려요!"],[.5,"포도당을 싣고 세포 옆을 가까이 지나가야 배달돼요. 안 끊기면 점수가 뻥튀기!"]].sort((x,y)=>y[0]-x[0]);return a[0][1]}
 function finish(){mode="res";const i=cur,s=ST[i],q=star3(s);let n=G.score>=q[2]?3:G.score>=q[1]?2:G.score>=q[0]?1:0;if(G.late&&n>2)n=2;if(G.dead)n=0;
  const nb=!G.dead&&G.score>(P.best[i]||0);if(nb)P.best[i]=G.score;if(n){P.s[i]=Math.max(P.s[i]||0,n);P.open=Math.max(P.open,Math.min(i+1,8));P.fail[i]=0}else P.fail[i]=(P.fail[i]||0)+1;save();
  $("#res").classList.toggle("lose",!n);$("#rN").textContent=(i+1)+"단계, "+WHO[Math.floor(i/3)];$("#rT").textContent=[G.dead?"게임 오버!!":"으악! 배달 실패!","배달 성공!!","배달 좀 하는데?!","전설의 배달왕!!!"][n];$("#rS").innerHTML=stars(n);
- $("#rP").textContent=G.dead?"하트가 다 깨졌어… "+G.score+"점에서 기절":G.score+"점! "+(n===0?q[0]-G.score+"점만 더!":n<3?(G.late&&G.score>=q[2]?"119를 바로 부르면 별 3개":q[n]+"점이면 별 "+(n+1)+"개"):nb?"최고 기록!!":"");
+ $("#rP").textContent=G.dead?"하트가 다 깨졌어요… "+G.score+"점에서 기절":G.score+"점! "+(n===0?q[0]-G.score+"점만 더!":n<3?(G.late&&G.score>=q[2]?"119를 바로 부르면 별 3개":q[n]+"점이면 별 "+(n+1)+"개"):nb?"최고 기록!!":"");
  $("#rL").innerHTML=n?s.l:tip();
- $("#rX").innerHTML=n&&i===8?`<div class="les">🏠 우리 집 비밀 미션<ul class="mis"><li>🚶 가족이랑 저녁 산책하기</li><li>🥬 채소 반찬 한 입 더 먹기</li><li>🩺 어른한테 물어보기 “혈압 재 봤어요?”</li></ul></div>`:"";
+ $("#rX").innerHTML=n&&i===8?`<div class="les">📋 오늘부터 할 것 3가지<ul class="mis"><li>🚶 저녁 먹고 10분 걷기</li><li>🥬 채소 반찬 한 접시 더 먹기</li><li>🩺 혈압 재 보기 (부모님 것도!)</li></ul></div>`:"";
  const N=$("#bNext"),A=$("#bAgain"),K=$("#bSkip");K.style.display="none";
  if(n&&i<8){N.textContent="다음 출동!!";N.onclick=()=>intro(i+1);A.style.display=""}else{N.textContent=n?"또 달릴래!!":"한 번 더!!";N.onclick=()=>startRun(i);A.style.display="none";
   if(!n&&P.fail[i]>=3&&i<8&&P.open<=i){K.style.display="";K.onclick=()=>{P.open=i+1;save();intro(i+1)}}}
