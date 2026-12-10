@@ -145,8 +145,8 @@ const SAY={hungry:["배고파~!","밥 줘!!","꼬르륵…","여기여기!","현
 /* ---------- 9단계 ---------- */
 const ST=[
  {n:"첫 배달이다!",k:"혈관은 배송길",v:215,len:25,goal:80,ldl:0,soft:0,hard:0,res:0,hp:0.05,it:[],nw:[],
-  d:"하얀 포도당을 줍줍! 배고픈 세포 옆을 슝 지나가면 배달 끝! 안 끊기고 배달하면 점수가 뻥튀기!",
-  l:"혈관은 온몸에 밥과 산소를 나르는 <b>배송길</b>이야. 지금도 네 몸속에서 열심히 배달 중!"},
+  d:"밥을 먹으면 몸속에서 포도당으로 변신! 하얀 밥알 포도당을 줍줍해서 배고픈 세포 옆을 슝 지나가면 배달 끝!",
+  l:"밥은 배 속에서 잘게 쪼개져 <b>포도당</b>이 돼. 포도당은 혈관이라는 <b>배송길</b>을 달려 온몸의 세포한테 가고, 세포는 그걸로 힘을 내!"},
  {n:"느끼단 등장",k:"LDL 콜레스테롤",v:238,len:26,goal:75,ldl:0.55,soft:0,hard:0,res:0,hp:0.05,it:["veg"],nw:["veg"],
   d:"기름 줄줄 LDL한테 부딪히면 하트가 깨져! 하트가 다 깨지면 게임 오버!",
   l:"느끼단 이름은 <b>LDL</b>! 몸에 필요한 재료지만 너무 많으면 혈관 벽에 찐득하게 붙어. 채소, 콩, 잡곡밥이 LDL을 줄여 줘. 방귀는 장 속 세균이 섬유질을 냠냠하고 만든 가스야!"},
@@ -276,7 +276,7 @@ function hero(c,x,y,r,t,hd,tilt,m=0){const w=r*.14;c.save();c.translate(x,y);c.r
  c.fillStyle="#7a0b22";c.lineWidth=w;c.beginPath();if(m)c.ellipse(0,r*.62,r*.2,r*.26,0,0,7);else{c.arc(0,r*.42,r*.36,.05,Math.PI-.05);c.closePath()}c.fill();c.stroke();if(!m){c.fillStyle="#ff8fa0";c.beginPath();c.ellipse(0,r*.68,r*.18,r*.09,0,0,7);c.fill()}
  c.restore()}
 function heart(c,x,y,r,on){c.fillStyle=on?"#ff2e55":"#5b3a4c";c.strokeStyle=K;c.lineWidth=3.5;c.lineJoin="round";c.beginPath();c.moveTo(x,y+r);c.bezierCurveTo(x-r*1.7,y-r*.1,x-r*.95,y-r*1.25,x,y-r*.42);c.bezierCurveTo(x+r*.95,y-r*1.25,x+r*1.7,y-r*.1,x,y+r);c.fill();c.stroke();if(on)circ(c,x-r*.48,y-r*.36,r*.2,"#fff");else{c.lineWidth=2.5;c.beginPath();c.moveTo(x-2,y-r*.45);c.lineTo(x+4,y-r*.05);c.lineTo(x-4,y+r*.3);c.lineTo(x+1,y+r*.85);c.stroke()}}
-function sugar(c,x,y,r){c.save();c.translate(x,y);c.rotate(.2);c.fillStyle="#fff";c.strokeStyle=K;c.lineWidth=r*.24;c.beginPath();c.roundRect(-r,-r,r*2,r*2,r*.45);c.fill();c.stroke();circ(c,-r*.36,-r*.15,r*.16,K);circ(c,r*.36,-r*.15,r*.16,K);c.lineWidth=r*.16;c.beginPath();c.arc(0,r*.15,r*.3,.2,2.9);c.stroke();c.restore()}
+function sugar(c,x,y,r){c.save();c.translate(x,y);c.rotate(.32);c.fillStyle="#fff";c.strokeStyle=K;c.lineWidth=r*.24;c.lineJoin="round";c.beginPath();c.moveTo(-r*.1,-r*1.38);c.bezierCurveTo(r*.85,-r*1.3,r*1.12,r*.2,r*.62,r*1.02);c.bezierCurveTo(r*.3,r*1.45,-r*.45,r*1.45,-r*.72,r*.95);c.bezierCurveTo(-r*1.15,r*.1,-r*.95,-r*.75,-r*.52,-r*.98);c.quadraticCurveTo(-r*.2,-r*1.02,-r*.1,-r*1.38);c.closePath();c.fill();c.stroke();c.fillStyle="#ffe9a8";c.beginPath();c.ellipse(-r*.3,-r*.82,r*.16,r*.1,-.6,0,7);c.fill();circ(c,-r*.33,-r*.12,r*.16,K);circ(c,r*.35,-r*.12,r*.16,K);c.lineWidth=r*.16;c.lineCap="round";c.beginPath();c.arc(0,r*.2,r*.3,.2,2.9);c.stroke();c.restore()}
 function label(c,t,x,y,s,f){c.fillStyle=f;c.font=s+"px "+FT;c.textAlign="center";c.textBaseline="middle";c.fillText(t,x,y)}
 function ldl(c,x,y,r,t=0){r*=1.18;c.save();c.translate(x,y);c.fillStyle="#ffc400";c.strokeStyle=K;c.lineWidth=r*.15;c.beginPath();for(let i=0;i<=24;i++){const a=i/24*6.2832,q=r*(1+.09*Math.sin(a*5+t*6));i?c.lineTo(Math.cos(a)*q,Math.sin(a)*q):c.moveTo(q,0)}c.closePath();c.fill();c.stroke();
  c.fillStyle="#fff3a0";c.beginPath();c.ellipse(-r*.5,-r*.55,r*.2,r*.12,-.7,0,7);c.fill();
