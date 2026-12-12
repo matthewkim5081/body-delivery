@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -118,6 +118,7 @@ button:focus-visible{outline:4px solid #0a5cff;outline-offset:2px}
     <h2 class="c">얼음!!</h2>
     <button class="big" id="bCont">땡! 계속 달리기</button>
     <button class="big sub" id="bRe">처음부터 다시</button>
+    <button class="big sub" id="bSnd"></button>
     <button class="big sub" data-home>처음 화면</button>
   </div></div>
 
@@ -137,7 +138,12 @@ function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||
 addEventListener("resize",size);size();
 
 /* ---------- 소리 ---------- */
-let AC;function beep(f,t=.09,type="sine",v=.12,to,at=0){try{AC=AC||new (window.AudioContext||webkitAudioContext)();if(AC.state==="suspended")AC.resume();const o=AC.createOscillator(),a=AC.createGain(),n=AC.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+t);a.gain.setValueAtTime(v,n);a.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(a).connect(AC.destination);o.start(n);o.stop(n+t)}catch(e){}}
+/* iOS: 무음 스위치/무음 모드에서도 소리 나게(playback), 잠금·앱 전환 뒤(interrupted)에는 다음 터치 때 다시 켬 */
+let AC;try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+function au(){AC=AC||new (window.AudioContext||webkitAudioContext)();if(AC.state!=="running")AC.resume().catch(()=>{});return AC}
+function unlock(){if(P.mute)return;try{const c=au(),s=c.createBufferSource();s.buffer=c.createBuffer(1,1,22050);s.connect(c.destination);s.start(0)}catch(e){}}
+["pointerdown","touchend","click","keydown"].forEach(t=>addEventListener(t,unlock,{capture:true,passive:true}));
+function beep(f,t=.09,type="sine",v=.12,to,at=0){if(P.mute)return;try{au();const o=AC.createOscillator(),a=AC.createGain(),n=AC.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+t);a.gain.setValueAtTime(v,n);a.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(a).connect(AC.destination);o.start(n);o.stop(n+t)}catch(e){}}
 
 /* ---------- 길에서 줍는 생활 ---------- */
 const LIFE={
@@ -373,7 +379,8 @@ function finish(){mode="res";const i=cur,s=ST[i],q=star3(s);let n=G.score>=q[2]?
   if(!n&&P.fail[i]>=3&&i<8&&P.open<=i){K.style.display="";K.onclick=()=>{P.open=i+1;save();intro(i+1)}}}
  show("res");if(n)[523,659,784,1047].slice(0,n+1).forEach((f,k)=>beep(f,.18,"sine",.13,0,k*.13));else beep(300,.3,"triangle",.1,200)}
 $("#bRun").onclick=()=>startRun(cur);$("#bAgain").onclick=()=>startRun(cur);$("#bRe").onclick=()=>startRun(cur);
-const pause=()=>{if(mode==="run"){mode="pause";show("pause")}};$("#bPause").onclick=pause;$("#bCont").onclick=()=>{lp=null;mode="run";show(null)};
+const pause=()=>{if(mode==="run"){mode="pause";show("pause")}};$("#bPause").onclick=pause;
+const sndT=()=>$("#bSnd").textContent=P.mute?"🔇 소리 켜기":"🔊 소리 끄기";sndT();$("#bSnd").onclick=()=>{P.mute=!P.mute;save();sndT();if(!P.mute){unlock();beep(660,.12)}};$("#bCont").onclick=()=>{lp=null;mode="run";show(null)};
 document.querySelectorAll("[data-home]").forEach(b=>b.onclick=home);document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
 
 /* ---------- 입력 ---------- */
