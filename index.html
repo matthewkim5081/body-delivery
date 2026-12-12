@@ -184,10 +184,20 @@ const ST=[
   l:"허리둘레, 중성지방, HDL, 혈압, 혈당. 다섯 개 중에 세 개 이상 걸리면 <b>대사증후군</b>이에요. 서로 친구라서 같이 나빠지고, 같이 좋아져요. 내 검진표엔 몇 개나 있어요?"},
  {n:"골든타임, 바로 119",k:"바로 119",v:276,len:36,goal:90,ldl:0.58,soft:0.3,hard:0.5,res:0.75,hp:0.75,it:["veg", "shoe", "gym", "fry", "zz"],nw:[],ev:13,
   d:"달리다 보면 내 몸이 위험 신호를 보내요. 뭘 해야 할지 바로 골라요!",
-  l:"얼굴 한쪽이 처질 때, 한쪽 팔다리에 힘이 없을 때, 말이 어눌할 때, 가슴이 꽉 눌리듯 아플 때! 1초도 고민 말고 <b>119</b>! 직접 운전하지 말고, 괜찮아진 것 같아도 119!"}];
-const TIER=["초급","중급","고급"],WHO=["젊은이 몸속","중년 몸속","노년 몸속"];
+  l:"얼굴 한쪽이 처질 때, 한쪽 팔다리에 힘이 없을 때, 말이 어눌할 때, 가슴이 꽉 눌리듯 아플 때! 1초도 고민 말고 <b>119</b>! 직접 운전하지 말고, 괜찮아진 것 같아도 119!"},
+ {n:"꽉 잠긴 문짝",k:"당뇨병 전단계",v:286,len:32,goal:95,ldl:0.6,soft:0.3,hard:0.35,res:0.97,hp:0.4,hr:4,it:["gym", "veg", "gym", "shoe", "fry"],nw:[],
+  d:"끝판왕 코스 시작! 하트는 4개뿐! 문이 거의 안 열려요. 🏋️를 놓치면 배달이 정말 힘들어요!",
+  l:"공복 혈당이 100~125면 <b>당뇨병 전단계</b>예요. 아직 당뇨는 아니지만 문이 꽤 뻑뻑해진 상태! 이때 몸무게를 조금 줄이고 꾸준히 움직이면 당뇨로 넘어가는 걸 늦추거나 막을 수 있어요. 내 검진표의 공복 혈당, 몇이에요?"},
+ {n:"짠맛 쓰나미",k:"나트륨",v:294,len:33,goal:130,ldl:0.7,soft:0.35,hard:0.45,res:0.5,hp:1,hr:4,it:["shoe", "veg", "shoe", "gym", "fry", "fry"],nw:[],
+  d:"짠 국물 원샷! 물살이 쉬지 않고 콸콸! 👟로 잠재우고, 치킨 유혹은 조심!",
+  l:"짜게 먹으면 혈압이 올라가요. 세계보건기구는 소금을 <b>하루 5g 아래</b>(작은 티스푼 하나 정도)로 먹으라고 권해요. 라면, 찌개는 국물만 남겨도 소금이 확 줄어요!"},
+ {n:"끝판왕 대소동",k:"뇌졸중 신호",v:302,len:40,goal:110,ldl:0.72,soft:0.3,hard:0.6,res:0.85,hp:0.9,hr:4,it:["veg", "shoe", "gym", "fry", "zz"],nw:[],ev:16,
+  d:"모든 적이 한꺼번에 총출동! 하트는 4개! 위험 신호가 오면 바로 골라요!",
+  l:"뇌졸중이 의심되면 세 가지만 확인! <b>웃어 보기</b>(얼굴 한쪽이 처지나), <b>두 팔 들기</b>(한쪽 팔이 내려가나), <b>말해 보기</b>(말이 어눌한가). 하나라도 이상하면 바로 119! 증상이 시작된 시간도 꼭 기억해 두세요."}];
+const TIER=["초급","중급","고급","최고급"],WHO=["젊은이 몸속","중년 몸속","노년 몸속","끝판왕 코스"],LAST=ST.length-1;
 const star3=s=>[s.goal,Math.round(s.goal*1.5/5)*5,Math.round(s.goal*2.1/5)*5];
 let P={open:0,s:[],best:[],fail:[]};try{P=Object.assign(P,JSON.parse(localStorage.getItem("body-delivery")||"{}"))}catch(e){}
+{const c=P.s.reduce((m,v,i)=>v>0?i:m,-1);P.open=Math.min(Math.max(P.open,c+1),LAST)}
 const save=()=>{try{localStorage.setItem("body-delivery",JSON.stringify(P))}catch(e){}};
 
 /* ---------- 달리기 ---------- */
@@ -199,7 +209,7 @@ const wl=y=>cx(y)-HALF+bump(-1,y),wr=y=>cx(y)+HALF-bump(1,y);
 function startRun(i){
  size();cur=i;const s=ST[i],pq=s.soft+s.hard;
  G={s,d:0,t:0,x:200,tx:200,cargo:0,trail:[],pl:[],it:[],doors:[],fx:[],txt:[],score:0,streak:0,best:0,inv:0,slow:0,shake:0,
-  hit:0,ldlHit:0,miss:0,boost:0,life:3+Math.floor(i/3),max:3+Math.floor(i/3),lost:0,ko:0,dead:false,eff:{veg:0,shoe:0,gym:0,zz:0,fry:0},swarm:0,res:s.res,hp:s.hp,end:false,met:false,ev:null,evDone:false,late:false,
+  hit:0,ldlHit:0,miss:0,boost:0,life:s.hr||3+Math.floor(i/3),max:s.hr||3+Math.floor(i/3),lost:0,ko:0,dead:false,eff:{veg:0,shoe:0,gym:0,zz:0,fry:0},swarm:0,res:s.res,hp:s.hp,end:false,met:false,ev:null,evDone:false,late:false,
   nP:800,nO:240,nD:560,nL:620,nI:i===1?700:850,bag:[],ds:1,
   gp:pq<.06?1e9:lerp(760,300,clamp(pq/.85,0,1)),gl:s.ldl?lerp(700,135,s.ldl):1e9};
  mode="run";show(null);$("#hud").classList.remove("met");$("#hg").textContent="목표 "+s.goal;$("#hy").textContent=(i+1)+"단계";
@@ -346,22 +356,23 @@ function art(i){const c=$("#iA").getContext("2d"),w=680,h=380,s=ST[i];c.setTrans
  const L=(x0,up,hard,z)=>{const p=[];for(let k=-12;k<=12;k++){const u=k/5,e=z*Math.exp(-u*u);p.push([x0+u*62,up?84+e:296-e])}c.save();c.beginPath();c.rect(0,84,w,212);c.clip();lump(c,hard,p,up?[[x0+150,60],[x0-150,60]]:[[x0+150,320],[x0-150,320]],-99,-99,0,1,1);const fy=up?84+z*.42:296-z*.42;if(hard){for(const u of[-1,1]){circ(c,x0+u*16,fy-4,6,K);c.strokeStyle=K;c.lineWidth=7;c.lineCap="round";c.beginPath();c.moveTo(x0+u*30,fy-24);c.lineTo(x0+u*8,fy-15);c.stroke()}c.beginPath();c.moveTo(x0-15,fy+17);c.lineTo(x0+15,fy+17);c.stroke()}else{eye(c,x0-17,fy-6,16,1,4);eye(c,x0+17,fy-3,13,2.4,4);c.strokeStyle=K;c.lineWidth=5;c.beginPath();c.arc(x0,fy+16,12,.1,3);c.stroke()}c.restore()};
  const door=(x,st,ok)=>{c.save();c.translate(x,84);c.rotate(Math.PI/2);cell(c,0,0,-1,ok?1:0,st,ok,1.5);c.restore();oc(c,x,46,60,ok?"#9dff6b":"#8fe3ff",6);face(c,x,46,52,ok,1)};
  if(s.hp>.5||i===5){c.strokeStyle="rgba(255,190,180,.5)";c.lineWidth=7;c.lineCap="round";for(let k=0;k<9;k++){const y=104+k*22,x=(k*151)%560;c.beginPath();c.moveTo(x,y);c.lineTo(x+110,y);c.stroke()}}
- if(i===0||i===4||i>=7)door(i===0?500:i===4?470:180,i!==0,i===0);
- if(i===3)L(480,false,false,120);if(i===6){L(470,true,true,110);L(600,false,true,90)}if(i===7)L(520,false,true,110);
- if(i===1||i===2||i===7)(i===7?[[400,150,30],[615,130,26]]:[[420,150,30],[520,220,36],[600,140,26],[460,250,24]]).forEach(a=>ldl(c,...a));
+ if(i===0||i===4||i>=7)door(i===0?500:i===4||i===9?470:180,i!==0,i===0);
+ if(i===3)L(480,false,false,120);if(i===6){L(470,true,true,110);L(600,false,true,90)}if(i===7||i===11)L(520,false,true,110);if(i===11)L(600,true,true,90);
+ if(i===1||i===2||i===7||i===10||i===11)(i===7||i===11?[[400,150,30],[615,130,26]]:[[420,150,30],[520,220,36],[600,140,26],[460,250,24]]).forEach(a=>ldl(c,...a));
  for(let k=0;k<4;k++)sugar(c,152-k*46,200+Math.sin(k)*10,16);if(i===2){hdlT(c,330,140,32);hdlT(c,330,255,32)}
- hero(c,250,192,50,i*.31+.05,i===2,.1,i===8?1:0);
- const SH=["밥 왔다~!","웩! 느끼해!","싹 다 쓸어!","찐득찐득~","문 좀 열어 줘!","콸콸콸!!","꽝! 막혔다!","으아아악!","삐뽀삐뽀!"][i];c.font="38px "+FT;boom(c,i===8?520:455,348,c.measureText(SH).width/2+30,34,"#fff");label(c,SH,i===8?520:455,349,38,K);
- if(i===4){c.font="52px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("🔑",470,178)}
- if(i===8){c.font="150px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("🚑",480,195)}}
+ const amb=i===8||i===11;hero(c,250,192,50,i*.31+.05,i===2,.1,amb||i===10?1:0);
+ const SH=["밥 왔다~!","웩! 느끼해!","싹 다 쓸어!","찐득찐득~","문 좀 열어 줘!","콸콸콸!!","꽝! 막혔다!","으아아악!","삐뽀삐뽀!","꽉 잠겼어!!","짜다 짜!!","끝판왕이다!!"][i]||"가즈아!!";c.font="38px "+FT;boom(c,amb?520:455,348,c.measureText(SH).width/2+30,34,"#fff");label(c,SH,amb?520:455,349,38,K);
+ if(i===4||i===9){c.font="52px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("🔑",470,178)}
+ if(i===10){c.font="64px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("🧂",560,190)}
+ if(amb){c.font="150px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("🚑",480,195)}}
 
 (function(){const c=$("#tA").getContext("2d");boom(c,170,170,124,124,"#e6005c");hero(c,170,176,66,.12,false,.12);sugar(c,50,272,22);sugar(c,290,286,24)})();
 
 /* ---------- 화면 ---------- */
 function show(id){document.querySelectorAll(".scr").forEach(e=>{e.classList.toggle("on",e.id===id);e.scrollTop=0});const run=!id||id==="pause"||id==="alert";$("#hud").style.display=$("#bar").style.display=run?"":"none";$("#bPause").style.visibility=id?"hidden":"";if(id)$("#banner").classList.remove("on")}
 const stars=n=>[1,2,3].map(k=>k<=n?"<u>★</u>":"★").join("");
-function home(){mode="title";G=null;const all=ST.every((_,i)=>P.s[i]>0),nx=Math.min(P.open,8);
- $("#bGo").textContent=P.open===0&&!P.s[0]?"1단계 출동!!":all?"9단계 또 출동!!":(nx+1)+"단계 출동!!";$("#bGo").onclick=()=>intro(nx);
+function home(){mode="title";G=null;const all=ST.every((_,i)=>P.s[i]>0),nx=Math.min(P.open,LAST);
+ $("#bGo").textContent=P.open===0&&!P.s[0]?"1단계 출동!!":all?(LAST+1)+"단계 또 출동!!":(nx+1)+"단계 출동!!";$("#bGo").onclick=()=>intro(nx);
  $("#list").innerHTML=TIER.map((t,k)=>`<div class="tier"><span class="tag">${t} ${WHO[k]}</span><div class="tg">${[0,1,2].map(j=>{const i=k*3+j,s=ST[i],o=i<=P.open;return `<button class="st" data-i="${i}" ${o?"":"disabled"}><b>${i+1}</b><span>${s.n}</span>${o?`<em class="stars" style="font-style:normal" aria-label="별 ${P.s[i]||0}개">${stars(P.s[i]||0)}</em>`:`<em style="font-style:normal" aria-label="잠김">🔒</em>`}</button>`}).join("")}</div></div>`).join("");
  document.querySelectorAll(".st").forEach(b=>b.onclick=()=>intro(+b.dataset.i));show("title")}
 function intro(i){mode="intro";cur=i;const s=ST[i];beep(500,.06);$("#iN").textContent=(i+1)+"단계, "+WHO[Math.floor(i/3)];$("#iT").textContent=s.n;$("#iD").textContent=s.d;
@@ -369,14 +380,14 @@ function intro(i){mode="intro";cur=i;const s=ST[i];beep(500,.06);$("#iN").textCo
  $("#iG").textContent=s.len+"초 안에 "+s.goal+"점!";art(i);show("intro")}
 function tip(){const a=[[G.dead?0:G.miss*2,"문이 뻑뻑할 땐 문 쪽 벽에 착! 붙어서 지나가 봐요. 🏋️를 주우면 활짝 열려요!"],[G.hit*1.6,"벽에 뭐가 보이면 미리 반대쪽으로 슝! 말랑이는 🥗 방귀로 작아지는데 돌덩이는 안 돼요!"],[G.ldlHit*1.5,G.s.it.includes("shoe")?"느끼단이 많을 땐 👟부터 주워요! 청소차가 다 쓸어 줄 거예요.":"느끼단이 많을 땐 🥗부터! 방귀로 날려 버려요!"],[.5,"포도당을 싣고 세포 옆을 가까이 지나가야 배달돼요. 안 끊기면 점수가 뻥튀기!"]].sort((x,y)=>y[0]-x[0]);return a[0][1]}
 function finish(){mode="res";const i=cur,s=ST[i],q=star3(s);let n=G.score>=q[2]?3:G.score>=q[1]?2:G.score>=q[0]?1:0;if(G.late&&n>2)n=2;if(G.dead)n=0;
- const nb=!G.dead&&G.score>(P.best[i]||0);if(nb)P.best[i]=G.score;if(n){P.s[i]=Math.max(P.s[i]||0,n);P.open=Math.max(P.open,Math.min(i+1,8));P.fail[i]=0}else P.fail[i]=(P.fail[i]||0)+1;save();
+ const nb=!G.dead&&G.score>(P.best[i]||0);if(nb)P.best[i]=G.score;if(n){P.s[i]=Math.max(P.s[i]||0,n);P.open=Math.max(P.open,Math.min(i+1,LAST));P.fail[i]=0}else P.fail[i]=(P.fail[i]||0)+1;save();
  $("#res").classList.toggle("lose",!n);$("#rN").textContent=(i+1)+"단계, "+WHO[Math.floor(i/3)];$("#rT").textContent=[G.dead?"게임 오버!!":"으악! 배달 실패!","배달 성공!!","배달 좀 하는데?!","전설의 배달왕!!!"][n];$("#rS").innerHTML=stars(n);
  $("#rP").textContent=G.dead?"하트가 다 깨졌어요… "+G.score+"점에서 기절":G.score+"점! "+(n===0?q[0]-G.score+"점만 더!":n<3?(G.late&&G.score>=q[2]?"119를 바로 부르면 별 3개":q[n]+"점이면 별 "+(n+1)+"개"):nb?"최고 기록!!":"");
  $("#rL").innerHTML=n?s.l:tip();
- $("#rX").innerHTML=n&&i===8?`<div class="les">📋 오늘부터 할 것 3가지<ul class="mis"><li>🚶 저녁 먹고 10분 걷기</li><li>🥬 채소 반찬 한 접시 더 먹기</li><li>🩺 혈압 재 보기 (부모님 것도!)</li></ul></div>`:"";
+ $("#rX").innerHTML=n&&(i===8||i===LAST)?`<div class="les">📋 오늘부터 할 것 3가지<ul class="mis"><li>🚶 저녁 먹고 10분 걷기</li><li>🥬 채소 반찬 한 접시 더 먹기</li><li>🩺 혈압 재 보기 (부모님 것도!)</li></ul></div>`:"";
  const N=$("#bNext"),A=$("#bAgain"),K=$("#bSkip");K.style.display="none";
- if(n&&i<8){N.textContent="다음 출동!!";N.onclick=()=>intro(i+1);A.style.display=""}else{N.textContent=n?"또 달릴래!!":"한 번 더!!";N.onclick=()=>startRun(i);A.style.display="none";
-  if(!n&&P.fail[i]>=3&&i<8&&P.open<=i){K.style.display="";K.onclick=()=>{P.open=i+1;save();intro(i+1)}}}
+ if(n&&i<LAST){N.textContent=i===8?"끝판왕 코스 도전!!":"다음 출동!!";N.onclick=()=>intro(i+1);A.style.display=""}else{N.textContent=n?"또 달릴래!!":"한 번 더!!";N.onclick=()=>startRun(i);A.style.display="none";
+  if(!n&&P.fail[i]>=3&&i<LAST&&P.open<=i){K.style.display="";K.onclick=()=>{P.open=i+1;save();intro(i+1)}}}
  show("res");if(n)[523,659,784,1047].slice(0,n+1).forEach((f,k)=>beep(f,.18,"sine",.13,0,k*.13));else beep(300,.3,"triangle",.1,200)}
 $("#bRun").onclick=()=>startRun(cur);$("#bAgain").onclick=()=>startRun(cur);$("#bRe").onclick=()=>startRun(cur);
 const pause=()=>{if(mode==="run"){mode="pause";show("pause")}};$("#bPause").onclick=pause;
